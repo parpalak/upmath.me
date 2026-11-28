@@ -466,22 +466,25 @@ textarea {
 		-moz-transition: opacity 0.4s ease-in-out;
 		transition: opacity 0.4s ease-in-out;
 		break-inside: avoid;
-		zoom: 1.07;
+		--latex-zoom: 1.07;
+		width: calc(var(--svg-preview-width) * var(--latex-zoom));
+		height: calc(var(--svg-preview-height) * var(--latex-zoom));
+		vertical-align: calc(var(--svg-preview-baseline) * var(--latex-zoom));
 		}
 		.result-html h1 .svg-preview {
-			zoom: 2.14;
+			--latex-zoom: 2.14;
 			}
 		.result-html h2 .svg-preview {
-			zoom: 1.8;
+			--latex-zoom: 1.8;
 			}
 		.result-html h3 .svg-preview {
-			zoom: 1.25;
+			--latex-zoom: 1.25;
 			}
 		.result-html h4 .svg-preview {
-			zoom: 1;
+			--latex-zoom: 1;
 			}
 		.result-html h5 .svg-preview {
-			zoom: 0.85;
+			--latex-zoom: 0.85;
 			}
 	.result-html p.line[align="center"] {
 		text-align: center;

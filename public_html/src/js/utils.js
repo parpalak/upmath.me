@@ -702,7 +702,7 @@ function ImageLoader(preloader, onImageInsert) {
 			newSvgAttrs += 'width="13px" height="13px" ';
 		}
 		else {
-			newSvgAttrs += 'style="vertical-align:' + (-baselineShift) + 'pt; opacity: ' + startOpacity + '" ';
+		newSvgAttrs += 'style="--svg-preview-baseline:' + (-baselineShift) + 'pt; opacity: ' + startOpacity + '" ';
 		}
 
 		// Polyfill for outerHTML
@@ -711,6 +711,21 @@ function ImageLoader(preloader, onImageInsert) {
 
 		var newSvgNode = divNode.firstElementChild; // there can be comments before <svg>
 		divNode.removeChild(newSvgNode);
+
+	var dimensions = ['width', 'height'], dimension, length, unit;
+	for (var i = 0; i < dimensions.length; i++) {
+		dimension = dimensions[i];
+		if (newSvgNode.hasAttribute(dimension)) {
+			length = newSvgNode[dimension].baseVal;
+			unit = length.unitType === SVGLength.SVG_LENGTHTYPE_NUMBER ? 'px' : '';
+			newSvgNode.style.setProperty('--svg-preview-' + dimension, length.valueAsString + unit);
+		}
+	}
+
+	if (baselineShift === null && !newSvgNode.hasAttribute('viewBox')) {
+		newSvgNode.setAttribute('viewBox', '0 0 13 13');
+	}
+
 		newSvgNode.s2texSvg = svg;
 		newSvgNode.s2texBaseline = baselineShift;
 
